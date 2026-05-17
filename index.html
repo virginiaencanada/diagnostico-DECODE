@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico DECODE | Las Reglas Invisibles</title>
+  <style>
+    :root {
+      --navy: #1E3A5F;
+      --coral: #E07A5F;
+      --gold: #F4A261;
+      --cream: #F8F5F2;
+      --ink: #132236;
+      --muted: #6F7782;
+      --line: rgba(30, 58, 95, 0.16);
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(30, 58, 95, 0.16);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(244, 162, 97, 0.22), transparent 28%),
+        radial-gradient(circle at 88% 4%, rgba(224, 122, 95, 0.18), transparent 24%),
+        linear-gradient(135deg, var(--cream) 0%, #fffaf5 100%);
+      min-height: 100vh;
+    }
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 64px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 34px;
+      padding: clamp(34px, 6vw, 72px);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(244, 162, 97, 0.34);
+      border-radius: 50%;
+      right: -260px;
+      top: -220px;
+      z-index: -1;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgba(248, 245, 242, 0.13);
+      border-radius: 50%;
+      right: -110px;
+      bottom: -140px;
+      z-index: -1;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.02; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 8vw, 92px);
+      letter-spacing: -0.055em;
+      max-width: 780px;
+    }
+    .hero p {
+      max-width: 700px;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.55;
+      color: rgba(248, 245, 242, 0.86);
+      margin: 26px 0 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 36px;
+    }
+    button, .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover, .button:hover { transform: translateY(-1px); }
+    .primary {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 16px 30px rgba(224, 122, 95, 0.32);
+    }
+    .secondary {
+      background: rgba(248, 245, 242, 0.09);
+      color: var(--cream);
+      border: 1px solid rgba(248, 245, 242, 0.22);
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 50px rgba(30, 58, 95, 0.08);
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .intro-card { padding: 26px; }
+    .intro-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      font-size: 30px;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .intro-card p {
+      color: #38465a;
+      line-height: 1.68;
+      margin: 0 0 14px;
+    }
+    .decode-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .decode-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(30, 58, 95, 0.045);
+      border: 1px solid rgba(30, 58, 95, 0.06);
+    }
+    .letter {
+      height: 42px;
+      width: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .decode-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .decode-item span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .quiz-shell {
+      margin-top: 24px;
+      padding: clamp(18px, 4vw, 34px);
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .quiz-top h2 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.04em;
+    }
+    .quiz-top p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 690px;
+    }
+    .progress-wrap { min-width: 220px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: rgba(30, 58, 95, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
+      border-radius: 999px;
+      transition: width 0.24s ease;
+    }
+    .questions {
+      display: grid;
+      gap: 18px;
+    }
+    .question-card {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(30, 58, 95, 0.12);
+      background: #fff;
+    }
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: var(--navy);
+      background: rgba(244, 162, 97, 0.18);
+      border: 1px solid rgba(244, 162, 97, 0.24);
+      padding: 7px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-number {
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 13px;
+    }
+    .question-card h3 {
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .options { display: grid; gap: 10px; }
+    label.option {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 11px;
+      align-items: start;
+      border: 1px solid rgba(30, 58, 95, 0.12);
+      background: rgba(248, 245, 242, 0.55);
+      border-radius: 16px;
+      padding: 13px;
+      cursor: pointer;
+      transition: border 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      line-height: 1.45;
+      color: #334056;
+    }
+    label.option:hover {
+      border-color: rgba(224, 122, 95, 0.42);
+      background: rgba(224, 122, 95, 0.065);
+      transform: translateY(-1px);
+    }
+    input[type="radio"] {
+      accent-color: var(--coral);
+      margin-top: 2px;
+    }
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+    .subtle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .result {
+      display: none;
+      margin-top: 24px;
+      overflow: hidden;
+    }
+    .result.active { display: block; }
+    .result-hero {
+      background: var(--navy);
+      color: var(--cream);
+      padding: clamp(26px, 5vw, 48px);
+      position: relative;
+      overflow: hidden;
+    }
+    .result-hero::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 162, 97, 0.28);
+      right: -120px;
+      top: -130px;
+    }
+    .result-hero .eyebrow { margin-bottom: 14px; }
+    .result-hero h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 60px);
+      letter-spacing: -0.045em;
+      max-width: 820px;
+    }
+    .result-hero p {
+      color: rgba(248, 245, 242, 0.84);
+      max-width: 750px;
+      line-height: 1.6;
+      font-size: 18px;
+      margin: 18px 0 0;
+    }
+    .result-body {
+      padding: clamp(20px, 4vw, 34px);
+      display: grid;
+      grid-template-columns: 1fr 0.88fr;
+      gap: 22px;
+      background: #fff;
+    }
+    .result-block {
+      border: 1px solid rgba(30, 58, 95, 0.12);
+      border-radius: 22px;
+      padding: 22px;
+      background: rgba(248, 245, 242, 0.45);
+    }
+    .result-block h3 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .result-block p, .result-block li {
+      color: #38465a;
+      line-height: 1.6;
+    }
+    .result-block ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .script-box {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 18px;
+      padding: 18px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+    .small-note {
+      padding: 18px;
+      background: rgba(244, 162, 97, 0.16);
+      border: 1px solid rgba(244, 162, 97, 0.25);
+      border-radius: 18px;
+      color: #4d4150;
+      line-height: 1.55;
+      margin-top: 14px;
+    }
+    .breakdown {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: #38465a;
+      font-weight: 750;
+    }
+    .score-bar {
+      height: 9px;
+      background: rgba(30, 58, 95, 0.09);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
+      border-radius: 99px;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+      line-height: 1.5;
+    }
+    .footer strong { color: var(--navy); }
+    .no-script-warning {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: #fff3ea;
+      border: 1px solid rgba(224, 122, 95, 0.35);
+      color: #4d4150;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    @media (max-width: 820px) {
+      .intro-grid, .result-body { grid-template-columns: 1fr; }
+      .progress-wrap { width: 100%; }
+      .hero { border-radius: 24px; }
+      .bar-row { grid-template-columns: 110px 1fr 36px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .hero, .intro-grid, .quiz-shell, .footer { display: none !important; }
+      .page { width: 100%; padding: 0; }
+      .result { display: block !important; box-shadow: none; border: none; }
+      .result-body { grid-template-columns: 1fr; }
+      button, .button { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <noscript>
+    <div class="no-script-warning">
+      Este diagnóstico necesita JavaScript para calcular tu resultado. Si estás viendo este archivo en el preview del teléfono, ábrelo en Safari/Chrome o súbelo como página HTML/Shopify para usarlo correctamente.
+    </div>
+  </noscript>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Las Reglas Invisibles</div>
+      <h1>Diagnóstico DECODE</h1>
+      <p>Identifica qué regla invisible te está costando más ahora. No vas a ver módulos en las preguntas. Solo síntomas reales. Responde lo que más se parece a tu patrón actual.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#diagnostico">Empezar diagnóstico</a>
+        <a class="button secondary" href="#framework">Ver framework</a>
+      </div>
+    </section>
+
+    <section class="intro-grid" id="framework">
+      <div class="intro-card card">
+        <h2>Cómo usar esta herramienta</h2>
+        <p>Este diagnóstico no está diseñado para que adivines la respuesta correcta. No hay respuesta “buena”. Hay síntomas. Elige el que más se repite en tu vida profesional, social o financiera.</p>
+        <p>Si ninguna opción te representa, marca “Ninguna de estas”. Eso también es información: evita forzar un problema que no tienes.</p>
+      </div>
+
+      <div class="intro-card card">
+        <h2>DECODE</h2>
+        <div class="decode-list">
+          <div class="decode-item"><div class="letter">D</div><div><strong>Detectar</strong><span>La fricción invisible donde algo no cuadra.</span></div></div>
+          <div class="decode-item"><div class="letter">E</div><div><strong>Entender</strong><span>Cómo te está leyendo el sistema.</span></div></div>
+          <div class="decode-item"><div class="letter">C</div><div><strong>Conocer</strong><span>La regla que está operando.</span></div></div>
+          <div class="decode-item"><div class="letter">O</div><div><strong>Observar</strong><span>El patrón, no solo el evento aislado.</span></div></div>
+          <div class="decode-item"><div class="letter">D</div><div><strong>Decidir</strong><span>El ajuste estratégico que corresponde.</span></div></div>
+          <div class="decode-item"><div class="letter">E</div><div><strong>Ejecutar</strong><span>Sin perder tu identidad.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-shell card" id="diagnostico">
+      <div class="quiz-top">
+        <div>
+          <h2>Diagnóstico</h2>
+          <p>Son 20 preguntas. Cada una tiene cuatro síntomas posibles y una opción neutra: “Ninguna de estas”. Elige el patrón que más se repite.</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Progreso</span><span id="progressText">0/20</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div id="quizForm">
+        <div class="questions" id="questions">
+          
+      <article class="question-card" id="question-1">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">1/20</span>
+        </div>
+        <h3>Cuando algo no avanza después de una conversación que parecía positiva, lo que más se parece a tu patrón es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q0" value="comunicacion:2">
+            <span>Salgo con buena impresión, pero después me doy cuenta de que no había decisión real.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q0" value="visibilidad:2">
+            <span>Hice mi parte, pero nadie conectó mi aporte con el resultado.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q0" value="relaciones:2">
+            <span>Pensé que había más cercanía o compromiso del que realmente había.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q0" value="dinero:2">
+            <span>No pregunté condiciones, fechas o números porque no quería incomodar.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q0" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-2">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">2/20</span>
+        </div>
+        <h3>Cuando tienes que pedir algo importante, normalmente aparece este freno:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q1" value="comunicacion:2">
+            <span>No sé cómo decirlo sin sonar fuerte, intensa o confrontativa.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="visibilidad:2">
+            <span>Siento que todavía no he demostrado suficiente para pedirlo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="relaciones:2">
+            <span>Me preocupa dañar la relación o que la otra persona se aleje.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="identidad:2">
+            <span>Me da miedo cobrar, negociar o hablar de dinero.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-3">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">3/20</span>
+        </div>
+        <h3>Cuando revisas los últimos meses, ¿cuál de estos patrones te ha costado más?</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q2" value="comunicacion:2">
+            <span>Malinterpreté señales suaves, silencios o frases ambiguas.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="visibilidad:2">
+            <span>Trabajé mucho, pero no quedó suficiente evidencia de mi impacto.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="relaciones:2">
+            <span>Esperé que una relación se construyera más rápido de lo que pasó.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="dinero:2">
+            <span>Perdí dinero o claridad por no revisar cuentas, beneficios, crédito o impuestos.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-4">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">4/20</span>
+        </div>
+        <h3>Cuando entras a un espacio donde otros parecen dominar el código local, tu reacción más común es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q3" value="comunicacion:2">
+            <span>Mido demasiado cada frase para no ser malinterpretada.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="visibilidad:2">
+            <span>Me cuesta nombrar mi valor si nadie me invita a hacerlo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="relaciones:2">
+            <span>Intento encajar rápido aunque no sepa si hay confianza real.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="identidad:2">
+            <span>Me siento menos preparada, aunque tenga experiencia.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-5">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">5/20</span>
+        </div>
+        <h3>Cuando algo te incomoda en el trabajo o con una oportunidad, tiendes a:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q4" value="comunicacion:2">
+            <span>Darle demasiadas vueltas al tono y no al mensaje operativo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4" value="visibilidad:2">
+            <span>Seguir resolviendo sin aclarar si eso cuenta para tu crecimiento.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4" value="identidad:2">
+            <span>Aguantar para no parecer difícil o poco flexible.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4" value="dinero:2">
+            <span>No revisar el costo real de aceptar esa condición.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-6">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">6/20</span>
+        </div>
+        <h3>Si una persona con autoridad te da una respuesta ambigua, normalmente:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q5" value="comunicacion:2">
+            <span>Intento adivinar qué quiso decir en vez de pedir claridad.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q5" value="visibilidad:2">
+            <span>Asumo que si fuera importante, esa persona lo diría directamente.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q5" value="relaciones:2">
+            <span>Lo leo como distancia personal o falta de interés.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q5" value="identidad:2">
+            <span>Me quedo esperando confirmación antes de moverme.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q5" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-7">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">7/20</span>
+        </div>
+        <h3>Cuando ayudas, colaboras o haces más de lo esperado, lo que más se repite es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q6" value="comunicacion:2">
+            <span>No explico bien qué necesito a cambio o cuál es el próximo paso.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q6" value="visibilidad:2">
+            <span>Mi aporte queda diluido porque no tenía rol, dueño o evidencia.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q6" value="relaciones:2">
+            <span>Lo hago por compromiso relacional aunque me cargue demasiado.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q6" value="dinero:2">
+            <span>Lo hago gratis o barato para que me elijan, me quieran o no se vayan.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q6" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-8">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">8/20</span>
+        </div>
+        <h3>Cuando piensas en tu crecimiento profesional, el bloqueo que más aparece es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q7" value="comunicacion:2">
+            <span>No sé cómo traducir mis ideas para que sean leídas como estratégicas.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q7" value="visibilidad:2">
+            <span>Mi trabajo no llega a las personas que toman decisiones.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q7" value="relaciones:2">
+            <span>Mi red no es suficientemente fuerte o activa.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q7" value="identidad:2">
+            <span>Siento que tengo que esperar permiso para tomar más espacio.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q7" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-9">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">9/20</span>
+        </div>
+        <h3>Cuando se trata de dinero, el síntoma que más te representa es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q8" value="comunicacion:1">
+            <span>No hago preguntas porque no quiero sonar confrontativa.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q8" value="visibilidad:1">
+            <span>No conecto mis resultados con compensación o valor de mercado.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q8" value="relaciones:1">
+            <span>Me cuesta separar buena relación de condiciones concretas.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q8" value="dinero:3">
+            <span>Evito mirar números, herramientas, beneficios o deuda con precisión.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q8" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-10">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">10/20</span>
+        </div>
+        <h3>Cuando recibes una oportunidad, oferta o invitación, tu primer impulso suele ser:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q9" value="comunicacion:2">
+            <span>Responder rápido sin confirmar todo el alcance.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q9" value="visibilidad:2">
+            <span>Aceptar apoyo operativo sin pedir exposición u ownership.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q9" value="relaciones:2">
+            <span>Decir que sí para mantener la relación.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q9" value="identidad:2">
+            <span>Aceptar menos porque no quieres parecer ingrata.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q9" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-11">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">11/20</span>
+        </div>
+        <h3>En relaciones fuera de LATAM, lo que más te ha confundido es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q10" value="comunicacion:1">
+            <span>No sé cuándo una frase amable significa interés real.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q10" value="visibilidad:1">
+            <span>No sé cómo mantenerme visible sin sentir que estoy persiguiendo a la gente.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q10" value="relaciones:3">
+            <span>La gente puede ser cordial, pero la relación no avanza.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q10" value="identidad:1">
+            <span>Siento que tengo que adaptarme tanto que dejo de ser yo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q10" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-12">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">12/20</span>
+        </div>
+        <h3>Cuando algo se repite varias veces, tu interpretación automática suele ser:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q11" value="comunicacion:2">
+            <span>Seguro lo dije mal.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q11" value="visibilidad:2">
+            <span>Seguro mi trabajo no es suficiente.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q11" value="relaciones:2">
+            <span>Seguro no conecto con la gente aquí.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q11" value="identidad:2">
+            <span>Seguro el problema soy yo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q11" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-13">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">13/20</span>
+        </div>
+        <h3>Cuando tienes que documentar, guardar evidencia o dejar algo por escrito, tú:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q12" value="comunicacion:1">
+            <span>Lo evito porque siento que puede sonar demasiado formal.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q12" value="visibilidad:3">
+            <span>No lo hago hasta que llega la evaluación o el problema.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q12" value="relaciones:1">
+            <span>Prefiero confiar en la relación y en que la otra persona recuerde.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q12" value="dinero:2">
+            <span>No llevo control suficiente de pagos, beneficios, impuestos o documentos.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q12" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-14">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">14/20</span>
+        </div>
+        <h3>Cuando quieres pertenecer, el patrón más fuerte es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q13" value="comunicacion:2">
+            <span>Cambio demasiado mi tono para no ser leída mal.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q13" value="visibilidad:2">
+            <span>Me vuelvo útil para que me consideren valiosa.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q13" value="relaciones:2">
+            <span>Comparto demasiado pronto para crear cercanía.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q13" value="identidad:2">
+            <span>Escondo partes de mi origen para parecer más local.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q13" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-15">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">15/20</span>
+        </div>
+        <h3>Cuando el sistema te exige una decisión, lo que más te pasa es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q14" value="comunicacion:2">
+            <span>Necesito más claridad porque el mensaje no fue directo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q14" value="visibilidad:2">
+            <span>No tengo evidencia preparada para defender mi posición.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q14" value="relaciones:2">
+            <span>Me pesa cómo afectará la relación.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q14" value="dinero:2">
+            <span>No sé calcular bien el costo económico de cada opción.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q14" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-16">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">16/20</span>
+        </div>
+        <h3>Cuando ves a otros avanzar más rápido con menos esfuerzo aparente, piensas:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q15" value="comunicacion:2">
+            <span>Debe ser que saben decir las cosas de una forma que yo no domino.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q15" value="visibilidad:3">
+            <span>Ellos saben hacerse visibles mejor que yo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q15" value="relaciones:2">
+            <span>Ellos tienen redes que yo no tengo.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q15" value="identidad:2">
+            <span>Quizás yo no soy tan buena como pensaba.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q15" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-17">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">17/20</span>
+        </div>
+        <h3>Cuando revisas tu estabilidad actual, lo que más te preocupa es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q16" value="comunicacion:1">
+            <span>No saber cómo pedir claridad antes de que sea tarde.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q16" value="visibilidad:2">
+            <span>No tener suficiente evidencia de lo que he construido.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q16" value="relaciones:2">
+            <span>No tener una red real si necesito moverme.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q16" value="dinero:3">
+            <span>No tener estructura financiera suficiente si algo cambia.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q16" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-18">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">18/20</span>
+        </div>
+        <h3>Cuando recibes reconocimiento, lo que más se parece a ti es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q17" value="comunicacion:2">
+            <span>No sé si es cortesía o señal real de crecimiento.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q17" value="visibilidad:3">
+            <span>No lo convierto en evidencia para una conversación futura.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q17" value="relaciones:1">
+            <span>Me apego a la persona que me valida.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q17" value="identidad:2">
+            <span>Necesito que otros confirmen que soy suficiente para moverme.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q17" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-19">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">19/20</span>
+        </div>
+        <h3>Cuando algo cuesta dinero, tiempo o energía, tu patrón más común es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q18" value="comunicacion:2">
+            <span>No hago la pregunta incómoda al inicio.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q18" value="visibilidad:2">
+            <span>No conecto ese esfuerzo con valor estratégico.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q18" value="relaciones:2">
+            <span>Lo sostengo por compromiso con otros.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q18" value="dinero:3">
+            <span>Lo dejo correr sin auditar el costo real.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q18" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+      <article class="question-card" id="question-20">
+        <div class="question-meta">
+          <span class="pill">Pregunta de diagnóstico</span>
+          <span class="q-number">20/20</span>
+        </div>
+        <h3>Al mirar tu próxima etapa, la frase que más se parece a tu fricción es:</h3>
+        <div class="options">
+          
+          <label class="option">
+            <input type="radio" name="q19" value="comunicacion:2">
+            <span>Necesito que lo que digo se entienda como lo intento.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q19" value="visibilidad:2">
+            <span>Necesito que mi impacto sea visible y defendible.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q19" value="relaciones:2">
+            <span>Necesito construir conexiones más reales y sostenidas.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q19" value="identidad:3">
+            <span>Necesito dejar de operar desde miedo, culpa o escasez.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q19" value="none:0">
+            <span>Ninguna de estas.</span>
+          </label>
+        </div>
+      </article>
+        </div>
+        <div class="quiz-actions">
+          <div class="subtle" id="missingText">Responde todas las preguntas para ver tu resultado.</div>
+          <button type="button" class="primary" id="resultButton" onclick="calculateResult()">Ver mi resultado</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result card" id="result">
+      <div class="result-hero">
+        <div class="eyebrow">Tu resultado DECODE</div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultSummary"></p>
+      </div>
+      <div class="result-body">
+        <div class="result-block">
+          <h3>Qué significa</h3>
+          <p id="resultMeaning"></p>
+
+          <h3 style="margin-top:22px;">Qué leer primero</h3>
+          <ul id="resultRules"></ul>
+
+          <h3 style="margin-top:22px;">Acción de esta semana</h3>
+          <p id="resultAction"></p>
+        </div>
+
+        <div class="result-block">
+          <h3>Script recomendado</h3>
+          <div class="script-box" id="resultScript"></div>
+
+          <div class="small-note" id="resultNote"></div>
+
+          <h3 style="margin-top:22px;">Tu mapa de fricción</h3>
+          <div class="breakdown" id="breakdown"></div>
+
+          <div class="hero-actions" style="margin-top: 24px;">
+            <button class="primary" type="button" onclick="window.print()">Guardar / imprimir resultado</button>
+            <button class="secondary" type="button" style="color: var(--navy); border-color: rgba(30,58,95,.18); background: rgba(30,58,95,.05);" onclick="resetQuiz()">Rehacer diagnóstico</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <strong>No eres tú. Es el sistema.</strong><br>
+      Herramienta educativa creada por Virginia Camacho para Las Reglas Invisibles.
+    </div>
+  </main>
+
+  <script>
+    const categories = {"comunicacion": {"label": "Comunicación", "module": "Módulo 1: Comunicación", "title": "Tu fricción principal está en comunicación", "summary": "Tu intención no siempre está llegando como tú crees. El sistema puede estar leyendo tono, silencio, entusiasmo o ambigüedad de una forma distinta a la que tú intentaste comunicar.", "meaning": "El patrón dominante no es falta de capacidad. Es una brecha entre intención e interpretación. Estás operando con un código y el sistema está interpretando con otro.", "rules": ["Regla 1: “That’s nice” no siempre significa que le gustó.", "Regla 2: “Good job” es cortesía, no evaluación.", "Regla 6: Ser directa no siempre significa ser efectiva.", "Regla 9: Salir de una reunión pensando que todo salió bien no significa que hubo acuerdo."], "action": "Esta semana, antes de cerrar cualquier conversación importante, confirma intención, preocupación y próximo paso. No salgas solo con una sensación positiva. Sal con información.", "script": "“Before we wrap, are there any concerns we should address before moving forward?”", "note": "Tu ajuste DECODE: no reacciones desde duda. Detecta la frase, entiende cómo puede estar siendo usada y confirma el significado operativo."}, "visibilidad": {"label": "Trabajo y Visibilidad", "module": "Módulo 2: Trabajo y Visibilidad", "title": "Tu fricción principal está en visibilidad profesional", "summary": "Tu trabajo puede estar existiendo, pero no viajando por el sistema. Haces mucho, resuelves mucho, ayudas mucho, pero no siempre conviertes eso en evidencia visible.", "meaning": "El sistema no premia lo que no puede ver. Si tu impacto no se documenta, no se nombra o no se conecta con prioridades, puede desaparecer en evaluaciones, promociones y decisiones salariales.", "rules": ["Regla 11: Trabajar duro sin visibilidad no sirve.", "Regla 15: Tu manager no es tu publicista.", "Regla 16: Documentar logros no es presumir.", "Regla 17: El ascenso no se gana trabajando más; se gana construyendo caso."], "action": "Esta semana, envía un resumen de impacto de tres oraciones: qué hiciste, qué impacto tuvo y qué resultado observable produjo.", "script": "“Completed. This reduced back-and-forth for the team and should make the next review faster.”", "note": "Tu ajuste DECODE: deja de medir tu valor solo por cuánto haces. Empieza a traducirlo en impacto observable."}, "relaciones": {"label": "Relaciones y Conexión", "module": "Módulo 3: Relaciones y Conexión", "title": "Tu fricción principal está en relaciones y conexión", "summary": "Puedes estar leyendo cortesía, small talk o familiaridad como señales de amistad o cercanía profunda. En muchos sistemas fuera de LATAM, la confianza se construye más lento y con repetición.", "meaning": "El patrón dominante es esperar intensidad donde el sistema opera con estructura. La conexión no siempre aparece espontáneamente. Muchas veces se agenda, se repite y se acumula con el tiempo.", "rules": ["Regla 21: La amistad no es espontánea, es estructurada.", "Regla 24: El small talk no es superficial, es el filtro de confianza inicial.", "Regla 25: “We should get together sometime” no es una invitación real.", "Regla 29: No confundas amabilidad con amistad."], "action": "Esta semana, convierte una conexión vaga en algo concreto. No fuerces intimidad. Propón una interacción pequeña, específica y fácil de aceptar.", "script": "“It was great talking to you. Would you be open to grabbing coffee next Thursday or Friday?”", "note": "Tu ajuste DECODE: no midas la conexión solo por química inmediata. Observa repetición, seguimiento y consistencia."}, "dinero": {"label": "Dinero y Sistema", "module": "Módulo 4: Dinero y Sistema", "title": "Tu fricción principal está en dinero y sistema", "summary": "Puede que estés trabajando, pagando y resolviendo, pero no necesariamente usando las herramientas del sistema a tu favor. En estos países, no entender el sistema financiero cuesta dinero.", "meaning": "El patrón dominante es operar desde urgencia, miedo o lógica heredada de otro sistema. Aquí el crédito, las cuentas fiscales, los beneficios, los impuestos, los seguros y la documentación no son detalles. Son infraestructura.", "rules": ["Regla 32: No confiar en los bancos aquí tiene un costo real y acumulativo.", "Regla 35: Las cuentas fiscales del sistema son herramientas, no decoración financiera.", "Regla 36: El crédito no es deuda, es reputación financiera.", "Regla 40: Lo que no revisas cada mes se convierte en fuga financiera."], "action": "Esta semana, haz una auditoría de una hora: cuentas, deuda, fees, crédito, beneficios, pagos automáticos y herramientas fiscales que todavía no entiendes.", "script": "“I need to understand what is costing me money every month before I add another goal.”", "note": "Tu ajuste DECODE: no intentes aprender todo de golpe. Detecta la fuga más cara y corrige una pieza del sistema."}, "identidad": {"label": "Identidad y Mentalidad", "module": "Módulo 5: Identidad y Mentalidad", "title": "Tu fricción principal está en identidad y mentalidad", "summary": "El problema ya no es solo falta de información. Puede ser escasez, culpa, inferioridad o la espera de validación externa antes de tomar espacio.", "meaning": "El patrón dominante es seguir usando reflejos que te ayudaron a sobrevivir, pero que ahora te están limitando. No tienes que borrar quién eres. Tienes que dejar de leerte como déficit.", "rules": ["Regla 42: El miedo a cobrar no es humildad. Es escasez aprendida.", "Regla 46: Sentirte inferior en este sistema no es un hecho.", "Regla 47: Llevas años esperando que alguien confirme que eres suficiente. Esa persona no va a llegar.", "Regla 50: Lo que funcionó para sobrevivir no siempre funciona para crecer."], "action": "Esta semana, identifica una decisión que estás posponiendo por miedo a parecer ingrata, intensa, ambiciosa o poco preparada. Luego define qué evidencia ya tienes para moverte.", "script": "“I have enough evidence to take the next step.”", "note": "Tu ajuste DECODE: deja de usar validación externa como permiso. Usa evidencia, dirección y decisión."}, "sin_friccion": {"label": "Sin fricción dominante", "module": "Ruta recomendada: lectura estratégica completa", "title": "No aparece una fricción dominante", "summary": "Tus respuestas no muestran una concentración fuerte en un área específica. Eso puede significar que estás operando con más claridad o que tu fricción actual depende de una situación puntual.", "meaning": "No necesitas forzar un problema. En tu caso, el valor está en usar el manual como mapa preventivo y revisar las reglas según la situación que estés enfrentando ahora.", "rules": ["Empieza por la introducción del DECODE Framework.", "Luego lee el módulo que conecte con tu decisión más urgente.", "Usa el Banco de Scripts cuando tengas una conversación específica.", "Repite este diagnóstico cuando cambie tu contexto."], "action": "Elige una situación real de esta semana y pásala por DECODE: Detectar, Entender, Conocer, Observar, Decidir y Ejecutar.", "script": "“What is the system reading here, and what adjustment would make my value clearer?”", "note": "Tu ajuste DECODE: usa el sistema como herramienta de lectura, no como etiqueta fija."}};
+    const totalQuestions = 20;
+
+    const quizRoot = document.getElementById("quizForm");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const missingText = document.getElementById("missingText");
+    const resultButton = document.getElementById("resultButton");
+
+    function getSelectedValue(index) {
+      const checked = document.querySelector('input[name="q' + index + '"]:checked');
+      return checked ? checked.value : null;
+    }
+
+    function updateProgress() {
+      let count = 0;
+      for (let i = 0; i < totalQuestions; i++) {
+        if (getSelectedValue(i)) count++;
+      }
+      progressText.textContent = count + "/" + totalQuestions;
+      progressFill.style.width = ((count / totalQuestions) * 100) + "%";
+      missingText.textContent = count === totalQuestions
+        ? "Listo. Puedes ver tu resultado."
+        : "Faltan " + (totalQuestions - count) + " preguntas.";
+    }
+
+    quizRoot.addEventListener("change", updateProgress);
+
+    function calculateResult() {
+      const scores = {
+        comunicacion: 0,
+        visibilidad: 0,
+        relaciones: 0,
+        dinero: 0,
+        identidad: 0
+      };
+      let noneCount = 0;
+
+      for (let i = 0; i < totalQuestions; i++) {
+        const selected = getSelectedValue(i);
+        if (!selected) {
+          const card = document.getElementById("question-" + (i + 1));
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          missingText.textContent = "Falta la pregunta " + (i + 1) + ". Respóndela para ver tu resultado.";
+          return;
+        }
+
+        const parts = selected.split(":");
+        const cat = parts[0];
+        const score = Number(parts[1]);
+
+        if (cat === "none") {
+          noneCount++;
+        } else {
+          scores[cat] += score;
+        }
+      }
+
+      const sorted = Object.keys(scores).sort(function(a, b) {
+        return scores[b] - scores[a];
+      });
+
+      const winner = sorted[0];
+      const topScore = scores[winner];
+
+      if (topScore < 5 || noneCount >= 14) {
+        showResult("sin_friccion", scores);
+      } else {
+        showResult(winner, scores);
+      }
+    }
+
+    resultButton.addEventListener("click", function(event) {
+      event.preventDefault();
+      calculateResult();
+    });
+
+    function showResult(cat, scores) {
+      const resultData = categories[cat];
+
+      document.getElementById("resultTitle").textContent = resultData.title;
+      document.getElementById("resultSummary").textContent = resultData.summary;
+      document.getElementById("resultMeaning").textContent = resultData.meaning;
+      document.getElementById("resultAction").textContent = resultData.action;
+      document.getElementById("resultScript").textContent = resultData.script;
+      document.getElementById("resultNote").textContent = resultData.module + ". " + resultData.note;
+
+      const rulesList = document.getElementById("resultRules");
+      rulesList.innerHTML = "";
+      resultData.rules.forEach(function(rule) {
+        const li = document.createElement("li");
+        li.textContent = rule;
+        rulesList.appendChild(li);
+      });
+
+      const maxScore = 14;
+      const breakdown = document.getElementById("breakdown");
+      breakdown.innerHTML = "";
+
+      Object.entries(scores)
+        .sort(function(a, b) { return b[1] - a[1]; })
+        .forEach(function(entry) {
+          const key = entry[0];
+          const value = entry[1];
+          const row = document.createElement("div");
+          row.className = "bar-row";
+
+          const label = document.createElement("span");
+          label.textContent = categories[key].label;
+
+          const bar = document.createElement("div");
+          bar.className = "score-bar";
+
+          const fill = document.createElement("div");
+          fill.className = "score-fill";
+          fill.style.width = Math.min((value / maxScore) * 100, 100) + "%";
+
+          const score = document.createElement("span");
+          score.textContent = value;
+
+          bar.appendChild(fill);
+          row.appendChild(label);
+          row.appendChild(bar);
+          row.appendChild(score);
+          breakdown.appendChild(row);
+        });
+
+      const result = document.getElementById("result");
+      result.classList.add("active");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetQuiz() {
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(function(radio) { radio.checked = false; });
+      updateProgress();
+      document.getElementById("result").classList.remove("active");
+      document.getElementById("diagnostico").scrollIntoView({ behavior: "smooth" });
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>
