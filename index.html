@@ -244,6 +244,74 @@
       display: grid;
       gap: 18px;
     }
+
+    .context-card {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(224, 122, 95, 0.22);
+      background: linear-gradient(135deg, rgba(244, 162, 97, 0.13), rgba(255,255,255,0.9));
+      margin-bottom: 18px;
+    }
+    .context-card h3 {
+      font-size: 22px;
+      line-height: 1.28;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .context-card p {
+      margin: 0 0 16px;
+      color: #4b5870;
+      line-height: 1.58;
+    }
+    .context-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    label.context-option {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 11px;
+      align-items: start;
+      border: 1px solid rgba(30, 58, 95, 0.12);
+      background: rgba(255,255,255,0.72);
+      border-radius: 16px;
+      padding: 13px;
+      cursor: pointer;
+      transition: border 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      line-height: 1.45;
+      color: #334056;
+      font-weight: 650;
+    }
+    label.context-option:hover {
+      border-color: rgba(224, 122, 95, 0.45);
+      background: rgba(224, 122, 95, 0.07);
+      transform: translateY(-1px);
+    }
+    .context-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(30,58,95,0.055);
+      color: #4b5870;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .context-result-tag {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(244, 162, 97, 0.18);
+      border: 1px solid rgba(244, 162, 97, 0.25);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
     .question-card {
       padding: 22px;
       border-radius: 22px;
@@ -447,6 +515,7 @@
 
     @media (max-width: 820px) {
       .intro-grid, .result-body { grid-template-columns: 1fr; }
+      .context-options { grid-template-columns: 1fr; }
       .progress-wrap { width: 100%; }
       .hero { border-radius: 24px; }
       .bar-row { grid-template-columns: 110px 1fr 36px; }
@@ -472,7 +541,7 @@
     <section class="hero">
       <div class="eyebrow">Las Reglas Invisibles</div>
       <h1>Diagnóstico DECODE</h1>
-      <p>Identifica qué regla invisible te está costando más ahora. No vas a ver módulos en las preguntas. Solo síntomas reales. Responde lo que más se parece a tu patrón actual.</p>
+      <p>Identifica qué regla invisible te está costando más según la situación que estás viviendo ahora: búsqueda de empleo, entrevistas, negociación, crecimiento, dinero, relaciones o identidad. No es para etiquetarte; es para saber por dónde empezar.</p>
       <div class="hero-actions">
         <a class="button primary" href="#diagnostico">Empezar diagnóstico</a>
         <a class="button secondary" href="#framework">Ver framework</a>
@@ -482,8 +551,8 @@
     <section class="intro-grid" id="framework">
       <div class="intro-card card">
         <h2>Cómo usar esta herramienta</h2>
-        <p>Este diagnóstico no está diseñado para que adivines la respuesta correcta. No hay respuesta “buena”. Hay síntomas. Elige el que más se repite en tu vida profesional, social o financiera.</p>
-        <p>Si ninguna opción te representa, marca “Ninguna de estas”. Eso también es información: evita forzar un problema que no tienes.</p>
+        <p>Este diagnóstico no está diseñado para que adivines la respuesta correcta. No hay respuesta “buena”. Hay síntomas.</p>
+        <p>Primero eliges la situación que estás intentando entender. Luego respondes las preguntas desde ese contexto. La instrucción específica para preguntas que no apliquen aparece justo después de elegir tu situación.</p>
       </div>
 
       <div class="intro-card card">
@@ -503,7 +572,7 @@
       <div class="quiz-top">
         <div>
           <h2>Diagnóstico</h2>
-          <p>Son 20 preguntas. Cada una tiene cuatro síntomas posibles y una opción neutra: “Ninguna de estas”. Elige el patrón que más se repite.</p>
+          <p>Primero elige la situación que estás intentando decodificar. Después responde las 20 preguntas pensando en ese contexto.</p>
         </div>
         <div class="progress-wrap">
           <div class="progress-label"><span>Progreso</span><span id="progressText">0/20</span></div>
@@ -513,6 +582,60 @@
 
       <div id="quizForm">
         <div class="questions" id="questions">
+
+          <article class="context-card" id="context-card">
+            <div class="question-meta">
+              <span class="pill">Antes de empezar</span>
+              <span class="q-number">Contexto</span>
+            </div>
+            <h3>¿Qué situación estás intentando decodificar ahora mismo?</h3>
+            <p>Esto no cambia tu resultado principal; lo vuelve más útil. DECODE no es un test de personalidad. Es una herramienta para leer una situación real.</p>
+            <div class="context-options">
+              <label class="context-option">
+                <input type="radio" name="context" value="job_search">
+                <span>Estoy buscando trabajo o aplicando a posiciones.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="interviews">
+                <span>Estoy en entrevistas o esperando respuestas.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="offer_negotiation">
+                <span>Recibí una oferta y quiero negociar salario, wage o condiciones.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="raise">
+                <span>Quiero pedir aumento, revisión salarial o mejores condiciones.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="new_job">
+                <span>Estoy empezando un trabajo nuevo y quiero leer mejor el ambiente.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="promotion_change">
+                <span>Quiero cambiar de posición, crecer o moverme hacia una oportunidad mejor.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="networking">
+                <span>Estoy intentando hacer networking o construir relaciones.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="money">
+                <span>Estoy confundida con dinero, bancos, crédito, beneficios o estructura financiera.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="identity">
+                <span>Estoy sintiéndome pequeña, invisible, desvalorizada o “menos” por venir de fuera.</span>
+              </label>
+              <label class="context-option">
+                <input type="radio" name="context" value="other">
+                <span>Otra situación / quiero un diagnóstico general.</span>
+              </label>
+            </div>
+            <div class="context-note">
+              <strong>Después de elegir tu situación:</strong> responde las preguntas pensando en ese contexto específico. Si una pregunta no aplica directamente, responde según el patrón que más se parece a ti en los últimos 90 días. Si ninguna opción encaja, marca “Ninguna de estas”. Puedes repetir el diagnóstico después cuando cambie tu contexto.
+            </div>
+          </article>
           
       <article class="question-card" id="question-1">
         <div class="question-meta">
@@ -609,7 +732,7 @@
           <span class="pill">Pregunta de diagnóstico</span>
           <span class="q-number">4/20</span>
         </div>
-        <h3>Cuando entras a un espacio donde otros parecen dominar el código local, tu reacción más común es:</h3>
+        <h3>Cuando estás con personas que parecen entender cómo funcionan las cosas aquí, como trabajo, entrevistas, networking o dinero, tu reacción más común es:</h3>
         <div class="options">
           
           <label class="option">
@@ -674,7 +797,7 @@
           
           <label class="option">
             <input type="radio" name="q5" value="comunicacion:2">
-            <span>Intento adivinar qué quiso decir en vez de pedir claridad.</span>
+            <span>Me quedo interpretando qué quiso decir y me cuesta pedir claridad en ese momento.</span>
           </label>
           <label class="option">
             <input type="radio" name="q5" value="visibilidad:2">
@@ -939,7 +1062,7 @@
           <span class="pill">Pregunta de diagnóstico</span>
           <span class="q-number">15/20</span>
         </div>
-        <h3>Cuando el sistema te exige una decisión, lo que más te pasa es:</h3>
+        <h3>Cuando tienes que decidir si aceptar, negociar, rechazar o esperar una oportunidad, lo que más te pasa es:</h3>
         <div class="options">
           
           <label class="option">
@@ -1059,7 +1182,7 @@
           <span class="pill">Pregunta de diagnóstico</span>
           <span class="q-number">19/20</span>
         </div>
-        <h3>Cuando algo cuesta dinero, tiempo o energía, tu patrón más común es:</h3>
+        <h3>Cuando una situación te cuesta dinero, tiempo o energía, tu patrón más común es:</h3>
         <div class="options">
           
           <label class="option">
@@ -1089,7 +1212,7 @@
           <span class="pill">Pregunta de diagnóstico</span>
           <span class="q-number">20/20</span>
         </div>
-        <h3>Al mirar tu próxima etapa, la frase que más se parece a tu fricción es:</h3>
+        <h3>Al mirar la situación que elegiste al inicio, la frase que más se parece a tu fricción es:</h3>
         <div class="options">
           
           <label class="option">
@@ -1130,7 +1253,11 @@
       </div>
       <div class="result-body">
         <div class="result-block">
-          <h3>Qué significa</h3>
+          <h3>Tu situación actual</h3>
+          <p><span class="context-result-tag" id="resultContextLabel"></span></p>
+          <p id="resultContext"></p>
+
+          <h3 style="margin-top:22px;">Qué significa</h3>
           <p id="resultMeaning"></p>
 
           <h3 style="margin-top:22px;">Qué leer primero</h3>
@@ -1165,6 +1292,125 @@
 
   <script>
     const categories = {"comunicacion": {"label": "Comunicación", "module": "Módulo 1: Comunicación", "title": "Tu fricción principal está en comunicación", "summary": "Tu intención no siempre está llegando como tú crees. El sistema puede estar leyendo tono, silencio, entusiasmo o ambigüedad de una forma distinta a la que tú intentaste comunicar.", "meaning": "El patrón dominante no es falta de capacidad. Es una brecha entre intención e interpretación. Estás operando con un código y el sistema está interpretando con otro.", "rules": ["Regla 1: “That’s nice” no siempre significa que le gustó.", "Regla 2: “Good job” es cortesía, no evaluación.", "Regla 6: Ser directa no siempre significa ser efectiva.", "Regla 9: Salir de una reunión pensando que todo salió bien no significa que hubo acuerdo."], "action": "Esta semana, antes de cerrar cualquier conversación importante, confirma intención, preocupación y próximo paso. No salgas solo con una sensación positiva. Sal con información.", "script": "“Before we wrap, are there any concerns we should address before moving forward?”", "note": "Tu ajuste DECODE: no reacciones desde duda. Detecta la frase, entiende cómo puede estar siendo usada y confirma el significado operativo."}, "visibilidad": {"label": "Trabajo y Visibilidad", "module": "Módulo 2: Trabajo y Visibilidad", "title": "Tu fricción principal está en visibilidad profesional", "summary": "Tu trabajo puede estar existiendo, pero no viajando por el sistema. Haces mucho, resuelves mucho, ayudas mucho, pero no siempre conviertes eso en evidencia visible.", "meaning": "El sistema no premia lo que no puede ver. Si tu impacto no se documenta, no se nombra o no se conecta con prioridades, puede desaparecer en evaluaciones, promociones y decisiones salariales.", "rules": ["Regla 11: Trabajar duro sin visibilidad no sirve.", "Regla 15: Tu manager no es tu publicista.", "Regla 16: Documentar logros no es presumir.", "Regla 17: El ascenso no se gana trabajando más; se gana construyendo caso."], "action": "Esta semana, envía un resumen de impacto de tres oraciones: qué hiciste, qué impacto tuvo y qué resultado observable produjo.", "script": "“Completed. This reduced back-and-forth for the team and should make the next review faster.”", "note": "Tu ajuste DECODE: deja de medir tu valor solo por cuánto haces. Empieza a traducirlo en impacto observable."}, "relaciones": {"label": "Relaciones y Conexión", "module": "Módulo 3: Relaciones y Conexión", "title": "Tu fricción principal está en relaciones y conexión", "summary": "Puedes estar leyendo cortesía, small talk o familiaridad como señales de amistad o cercanía profunda. En muchos sistemas fuera de LATAM, la confianza se construye más lento y con repetición.", "meaning": "El patrón dominante es esperar intensidad donde el sistema opera con estructura. La conexión no siempre aparece espontáneamente. Muchas veces se agenda, se repite y se acumula con el tiempo.", "rules": ["Regla 21: La amistad no es espontánea, es estructurada.", "Regla 24: El small talk no es superficial, es el filtro de confianza inicial.", "Regla 25: “We should get together sometime” no es una invitación real.", "Regla 29: No confundas amabilidad con amistad."], "action": "Esta semana, convierte una conexión vaga en algo concreto. No fuerces intimidad. Propón una interacción pequeña, específica y fácil de aceptar.", "script": "“It was great talking to you. Would you be open to grabbing coffee next Thursday or Friday?”", "note": "Tu ajuste DECODE: no midas la conexión solo por química inmediata. Observa repetición, seguimiento y consistencia."}, "dinero": {"label": "Dinero y Sistema", "module": "Módulo 4: Dinero y Sistema", "title": "Tu fricción principal está en dinero y sistema", "summary": "Puede que estés trabajando, pagando y resolviendo, pero no necesariamente usando las herramientas del sistema a tu favor. En estos países, no entender el sistema financiero cuesta dinero.", "meaning": "El patrón dominante es operar desde urgencia, miedo o lógica heredada de otro sistema. Aquí el crédito, las cuentas fiscales, los beneficios, los impuestos, los seguros y la documentación no son detalles. Son infraestructura.", "rules": ["Regla 32: No confiar en los bancos aquí tiene un costo real y acumulativo.", "Regla 35: Las cuentas fiscales del sistema son herramientas, no decoración financiera.", "Regla 36: El crédito no es deuda, es reputación financiera.", "Regla 40: Lo que no revisas cada mes se convierte en fuga financiera."], "action": "Esta semana, haz una auditoría de una hora: cuentas, deuda, fees, crédito, beneficios, pagos automáticos y herramientas fiscales que todavía no entiendes.", "script": "“I need to understand what is costing me money every month before I add another goal.”", "note": "Tu ajuste DECODE: no intentes aprender todo de golpe. Detecta la fuga más cara y corrige una pieza del sistema."}, "identidad": {"label": "Identidad y Mentalidad", "module": "Módulo 5: Identidad y Mentalidad", "title": "Tu fricción principal está en identidad y mentalidad", "summary": "El problema ya no es solo falta de información. Puede ser escasez, culpa, inferioridad o la espera de validación externa antes de tomar espacio.", "meaning": "El patrón dominante es seguir usando reflejos que te ayudaron a sobrevivir, pero que ahora te están limitando. No tienes que borrar quién eres. Tienes que dejar de leerte como déficit.", "rules": ["Regla 42: El miedo a cobrar no es humildad. Es escasez aprendida.", "Regla 46: Sentirte inferior en este sistema no es un hecho.", "Regla 47: Llevas años esperando que alguien confirme que eres suficiente. Esa persona no va a llegar.", "Regla 50: Lo que funcionó para sobrevivir no siempre funciona para crecer."], "action": "Esta semana, identifica una decisión que estás posponiendo por miedo a parecer ingrata, intensa, ambiciosa o poco preparada. Luego define qué evidencia ya tienes para moverte.", "script": "“I have enough evidence to take the next step.”", "note": "Tu ajuste DECODE: deja de usar validación externa como permiso. Usa evidencia, dirección y decisión."}, "sin_friccion": {"label": "Sin fricción dominante", "module": "Ruta recomendada: lectura estratégica completa", "title": "No aparece una fricción dominante", "summary": "Tus respuestas no muestran una concentración fuerte en un área específica. Eso puede significar que estás operando con más claridad o que tu fricción actual depende de una situación puntual.", "meaning": "No necesitas forzar un problema. En tu caso, el valor está en usar el manual como mapa preventivo y revisar las reglas según la situación que estés enfrentando ahora.", "rules": ["Empieza por la introducción del DECODE Framework.", "Luego lee el módulo que conecte con tu decisión más urgente.", "Usa el Banco de Scripts cuando tengas una conversación específica.", "Repite este diagnóstico cuando cambie tu contexto."], "action": "Elige una situación real de esta semana y pásala por DECODE: Detectar, Entender, Conocer, Observar, Decidir y Ejecutar.", "script": "“What is the system reading here, and what adjustment would make my value clearer?”", "note": "Tu ajuste DECODE: usa el sistema como herramienta de lectura, no como etiqueta fija."}};
+
+    const contextData = {
+      job_search: {
+        label: "Búsqueda de empleo",
+        guidance: {
+          comunicacion: "En búsqueda de empleo, comunicación no significa solo “hablar bien”. Significa leer señales en emails, entrevistas, follow-ups y respuestas ambiguas. Tu foco es convertir cada intercambio en información clara: qué sigue, cuándo, con quién y bajo qué condiciones.",
+          visibilidad: "En búsqueda de empleo, visibilidad significa que tu experiencia no puede quedarse escondida en un CV. Necesitas traducir impacto, resultados y evidencia para que alguien pueda defender tu candidatura cuando tú no estés presente.",
+          relaciones: "En búsqueda de empleo, relaciones significa que no basta con aplicar. También necesitas conversaciones, referencias, seguimiento y repetición de contacto sin sentir que estás persiguiendo a nadie.",
+          dinero: "En búsqueda de empleo, dinero significa entender rango, condiciones, beneficios, temporada, estabilidad y costo real antes de aceptar por miedo.",
+          identidad: "En búsqueda de empleo, identidad significa no convertir un rechazo o una preferencia por alguien local en prueba de que vales menos. Tu origen no es déficit; tu estrategia necesita más claridad."
+        },
+        rules: ["Regla 10: El email amable con el pedido escondido no funciona.", "Regla 16: Documentar logros no es presumir.", "Regla 19: La persona que avanza no es la que más trabaja, es la que mejor se posiciona.", "Regla 49: Hablar dos idiomas y navegar dos culturas es ventaja competitiva."]
+      },
+      interviews: {
+        label: "Entrevistas / esperando respuestas",
+        guidance: {
+          comunicacion: "En entrevistas, comunicación significa no depender solo de la sensación de que “fue bien”. Tu foco es confirmar señales, cerrar con claridad y hacer follow-up sin adivinar.",
+          visibilidad: "En entrevistas, visibilidad significa contar tu impacto en ejemplos concretos, no esperar que la otra persona deduzca tu valor.",
+          relaciones: "En entrevistas, relaciones significa leer cordialidad sin confundirla automáticamente con interés real o decisión tomada.",
+          dinero: "En entrevistas, dinero significa preguntar rangos, condiciones y expectativas sin esperar al final cuando ya estás emocionalmente invertida.",
+          identidad: "En entrevistas, identidad significa no entrar pidiendo permiso por existir. Tu historia no te hace menos profesional; necesita ser enmarcada con claridad."
+        },
+        rules: ["Regla 2: “Good job” es cortesía, no evaluación.", "Regla 5: “Let’s circle back” no es seguimiento si no tiene fecha.", "Regla 9: Salir de una reunión pensando que todo salió bien no significa que hubo acuerdo.", "Regla 41: Lo que viviste antes de emigrar no es déficit."]
+      },
+      offer_negotiation: {
+        label: "Oferta / negociación",
+        guidance: {
+          comunicacion: "En una negociación, comunicación significa convertir tu valor en una conversación clara, formal y defendible. No es solo dinero: es cómo pides, cómo enmarcas y cómo dejas evidencia.",
+          visibilidad: "En una negociación, visibilidad significa que tu valor necesita estar documentado: experiencia, ahorro, impacto, flexibilidad, resultados o diferencial.",
+          relaciones: "En una negociación, relaciones significa pedir más sin convertirlo en miedo a caer mal. Una buena relación no reemplaza condiciones claras.",
+          dinero: "En una negociación, dinero significa calcular el costo real de aceptar menos y pedir desde evidencia, no desde culpa.",
+          identidad: "En una negociación, identidad significa no confundir humildad con aceptar menos de lo que tu experiencia sostiene."
+        },
+        rules: ["Regla 10: El email amable con el pedido escondido no funciona.", "Regla 16: Documentar logros no es presumir.", "Regla 31: Aceptar cualquier salario por miedo te cuesta dinero durante años.", "Regla 42: El miedo a cobrar no es humildad. Es escasez aprendida."]
+      },
+      raise: {
+        label: "Aumento / revisión salarial",
+        guidance: {
+          comunicacion: "Para pedir aumento, comunicación significa preparar una conversación con estructura, evidencia, timing y próximo paso. No basta con sentir que lo mereces.",
+          visibilidad: "Para pedir aumento, visibilidad es central: necesitas que tu impacto exista en lenguaje que el sistema pueda evaluar.",
+          relaciones: "Para pedir aumento, relaciones significa no depender solo de que tu manager te aprecie. Aprecio no siempre se convierte en compensación.",
+          dinero: "Para pedir aumento, dinero significa conectar impacto con mercado, responsabilidad, alcance y costo de oportunidad.",
+          identidad: "Para pedir aumento, identidad significa dejar de sentir que pedir más te hace ingrata, intensa o ambiciosa en el mal sentido."
+        },
+        rules: ["Regla 15: Tu manager no es tu publicista.", "Regla 16: Documentar logros no es presumir.", "Regla 17: El ascenso no se gana trabajando más; se gana construyendo caso.", "Regla 39: No pedir revisión salarial por miedo mantiene tu salario congelado."]
+      },
+      new_job: {
+        label: "Trabajo nuevo",
+        guidance: {
+          comunicacion: "En un trabajo nuevo, comunicación significa observar tono, expectativas, canales, feedback y cómo se cierran decisiones antes de asumir que todo funciona igual.",
+          visibilidad: "En un trabajo nuevo, visibilidad significa construir reputación desde temprano: documentar quick wins, pedir claridad y entender qué se valora.",
+          relaciones: "En un trabajo nuevo, relaciones significa construir confianza con repetición, no con intensidad inmediata.",
+          dinero: "En un trabajo nuevo, dinero significa entender beneficios, horarios, overtime, permisos, contratos y condiciones antes de que algo te cueste.",
+          identidad: "En un trabajo nuevo, identidad significa no intentar desaparecer para encajar. Tu objetivo es leer el ambiente sin borrarte."
+        },
+        rules: ["Regla 5: “Let’s circle back” no es seguimiento si no tiene fecha.", "Regla 8: El silencio en una reunión no es respeto.", "Regla 24: El small talk no es superficial.", "Regla 30: Los límites profesionales no son distancia personal."]
+      },
+      promotion_change: {
+        label: "Cambio de posición / crecimiento",
+        guidance: {
+          comunicacion: "Para crecer o cambiar de posición, comunicación significa saber pedir claridad, expresar interés y cerrar próximos pasos sin esperar que alguien adivine tu ambición.",
+          visibilidad: "Para crecer o cambiar de posición, visibilidad probablemente es una pieza central: el sistema necesita ver tu impacto, tu readiness y tu caso.",
+          relaciones: "Para crecer o cambiar de posición, relaciones significa construir sponsors, aliados y conversaciones antes de que la oportunidad aparezca públicamente.",
+          dinero: "Para crecer o cambiar de posición, dinero significa evaluar compensación, costo de oportunidad y condiciones reales del movimiento.",
+          identidad: "Para crecer o cambiar de posición, identidad significa dejar de esperar permiso para ocupar una versión más visible de ti."
+        },
+        rules: ["Regla 11: Trabajar duro sin visibilidad no sirve.", "Regla 15: Tu manager no es tu publicista.", "Regla 17: El ascenso no se gana trabajando más; se gana construyendo caso.", "Regla 19: La persona que avanza no es la que más trabaja, es la que mejor se posiciona."]
+      },
+      networking: {
+        label: "Networking / relaciones",
+        guidance: {
+          comunicacion: "En networking, comunicación significa leer invitaciones, cierres, interés real y seguimiento sin interpretar todo literalmente.",
+          visibilidad: "En networking, visibilidad significa que tu valor tiene que ser fácil de recordar, repetir y referir.",
+          relaciones: "En networking, relaciones es el centro: confianza, repetición, small talk, timing y seguimiento concreto.",
+          dinero: "En networking, dinero significa entender que oportunidades, acceso y referibilidad también tienen impacto económico.",
+          identidad: "En networking, identidad significa no sentir que construir red te hace falsa. Puedes relacionarte con estrategia sin perder autenticidad."
+        },
+        rules: ["Regla 21: La amistad no es espontánea, es estructurada.", "Regla 24: El small talk no es superficial.", "Regla 25: “We should get together sometime” no es una invitación real.", "Regla 28: La repetición de contacto construye confianza, no la intensidad."]
+      },
+      money: {
+        label: "Dinero / bancos / crédito",
+        guidance: {
+          comunicacion: "Con dinero, comunicación significa hacer preguntas claras antes de aceptar condiciones, contratos, beneficios o productos que no entiendes.",
+          visibilidad: "Con dinero, visibilidad significa que el sistema financiero necesita historial, documentos, trazabilidad y evidencia.",
+          relaciones: "Con dinero, relaciones significa separar buena intención, ayuda familiar o confianza personal de estructura financiera real.",
+          dinero: "Este contexto conecta directamente con dinero y sistema: bancos, crédito, beneficios, impuestos, seguros, salario, cash y estructura.",
+          identidad: "Con dinero, identidad significa revisar qué parte de tu miedo viene de escasez aprendida, culpa o experiencias anteriores con instituciones."
+        },
+        rules: ["Regla 32: No confiar en los bancos aquí tiene un costo real y acumulativo.", "Regla 35: Las cuentas fiscales del sistema son herramientas, no decoración financiera.", "Regla 36: El crédito no es deuda, es reputación financiera.", "Regla 40: Lo que no revisas cada mes se convierte en fuga financiera."]
+      },
+      identity: {
+        label: "Identidad / sentirte menos",
+        guidance: {
+          comunicacion: "Cuando te sientes menos, comunicación puede volverse autocensura: pides perdón, suavizas demasiado o escondes tu criterio.",
+          visibilidad: "Cuando te sientes menos, visibilidad se vuelve difícil porque esperas que alguien confirme tu valor antes de ocupar espacio.",
+          relaciones: "Cuando te sientes menos, puedes leer distancia, rechazo o falta de conexión como prueba de que no perteneces.",
+          dinero: "Cuando te sientes menos, puedes aceptar menos, cobrar menos o evitar revisar números porque sientes que todavía tienes que agradecer.",
+          identidad: "Este contexto conecta directamente con identidad: tu origen, acento, historia y experiencia no son déficit. El trabajo es dejar de leerte con la mirada del sistema cuando te reduce."
+        },
+        rules: ["Regla 41: Lo que viviste antes de emigrar no es déficit.", "Regla 46: Sentirte inferior en este sistema no es un hecho. Es una interpretación.", "Regla 49: Hablar dos idiomas, navegar dos culturas y sobrevivir el proceso es ventaja competitiva.", "Regla 50: Lo que funcionó para sobrevivir no funciona para crecer."]
+      },
+      other: {
+        label: "Diagnóstico general",
+        guidance: {
+          comunicacion: "Usa este resultado como una señal de lectura: qué tipo de situación te está generando más fricción ahora.",
+          visibilidad: "Usa este resultado como una señal de lectura: qué parte de tu valor no está viajando bien por el sistema.",
+          relaciones: "Usa este resultado como una señal de lectura: dónde estás confundiendo cortesía, conexión, acceso o confianza.",
+          dinero: "Usa este resultado como una señal de lectura: qué parte del sistema financiero o de compensación necesita estructura.",
+          identidad: "Usa este resultado como una señal de lectura: qué parte de tu historia estás interpretando como déficit cuando puede ser información."
+        },
+        rules: ["Empieza por el resultado principal.", "Luego revisa la situación real que estás enfrentando esta semana.", "Usa el Banco de Scripts si hay una conversación pendiente.", "Repite el diagnóstico cuando cambie tu contexto."]
+      }
+    };
+
+    function getSelectedContext() {
+      const checked = document.querySelector('input[name="context"]:checked');
+      return checked ? checked.value : null;
+    }
+
     const totalQuestions = 20;
 
     const quizRoot = document.getElementById("quizForm");
@@ -1180,19 +1426,35 @@
 
     function updateProgress() {
       let count = 0;
+      const hasContext = Boolean(getSelectedContext());
+
       for (let i = 0; i < totalQuestions; i++) {
         if (getSelectedValue(i)) count++;
       }
+
       progressText.textContent = count + "/" + totalQuestions;
       progressFill.style.width = ((count / totalQuestions) * 100) + "%";
-      missingText.textContent = count === totalQuestions
-        ? "Listo. Puedes ver tu resultado."
-        : "Faltan " + (totalQuestions - count) + " preguntas.";
+
+      if (!hasContext) {
+        missingText.textContent = "Primero elige la situación que estás intentando decodificar.";
+      } else if (count === totalQuestions) {
+        missingText.textContent = "Listo. Puedes ver tu resultado.";
+      } else {
+        missingText.textContent = "Faltan " + (totalQuestions - count) + " preguntas.";
+      }
     }
 
     quizRoot.addEventListener("change", updateProgress);
 
     function calculateResult() {
+      const context = getSelectedContext();
+
+      if (!context) {
+        document.getElementById("context-card").scrollIntoView({ behavior: "smooth", block: "center" });
+        missingText.textContent = "Elige primero la situación que estás intentando decodificar.";
+        return;
+      }
+
       const scores = {
         comunicacion: 0,
         visibilidad: 0,
@@ -1230,9 +1492,9 @@
       const topScore = scores[winner];
 
       if (topScore < 5 || noneCount >= 14) {
-        showResult("sin_friccion", scores);
+        showResult("sin_friccion", scores, context);
       } else {
-        showResult(winner, scores);
+        showResult(winner, scores, context);
       }
     }
 
@@ -1241,11 +1503,21 @@
       calculateResult();
     });
 
-    function showResult(cat, scores) {
+    function showResult(cat, scores, context) {
       const resultData = categories[cat];
+
+      const contextInfo = contextData[context] || contextData.other;
+      const contextGuidance = cat === "sin_friccion"
+        ? "Tu contexto actual es " + contextInfo.label.toLowerCase() + ". No apareció una fricción dominante, así que usa el toolkit como mapa situacional: abre el módulo que conecte con la decisión real que tienes enfrente esta semana."
+        : (contextInfo.guidance[cat] || contextInfo.guidance.identidad || "Usa este resultado para decidir por dónde empezar hoy.");
+      const combinedRules = []
+        .concat(resultData.rules || [])
+        .concat(contextInfo.rules || []);
 
       document.getElementById("resultTitle").textContent = resultData.title;
       document.getElementById("resultSummary").textContent = resultData.summary;
+      document.getElementById("resultContextLabel").textContent = contextInfo.label;
+      document.getElementById("resultContext").textContent = contextGuidance;
       document.getElementById("resultMeaning").textContent = resultData.meaning;
       document.getElementById("resultAction").textContent = resultData.action;
       document.getElementById("resultScript").textContent = resultData.script;
@@ -1253,7 +1525,7 @@
 
       const rulesList = document.getElementById("resultRules");
       rulesList.innerHTML = "";
-      resultData.rules.forEach(function(rule) {
+      [...new Set(combinedRules)].forEach(function(rule) {
         const li = document.createElement("li");
         li.textContent = rule;
         rulesList.appendChild(li);
